@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Meaning, defaults and valid values for every Nova Result Recording CSV setting.">
+  <link rel="canonical" href="https://sick-engineering-hub-apac.github.io/nova-result-recording-plugin-documentation/usage-manual/configuration.html">
+  <link rel="icon" type="image/png" href="assets/images/sick-s-logo.png">
+  <title>CSV Settings | Nova Result Recording | SICK</title>
+  <link rel="stylesheet" href="assets/css/manual.css">
+  <script src="assets/js/manual.js" defer></script>
+</head>
+<body data-page="configuration.html">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Manual navigation"></aside>
+    <main class="main">
+      <header class="topbar"><button id="mobileMenu" class="mobile-menu" type="button" aria-controls="sidebar" aria-expanded="false">Menu</button><div class="title">CSV Settings</div><span class="meta">User manual 1.0.0</span></header>
+      <article class="content" id="content">
+        <header class="page-heading"><p class="eyebrow">Configure the plugin</p><h1>CSV Settings</h1><p class="lead">Control when inspections are recorded and how the CSV file is stored.</p></header>
+        <nav class="toc-mini" aria-label="On this page"><strong>On this page</strong><a href="#settings">All settings</a><a href="#formulas">Spreadsheet protection</a><a href="#change">Change settings safely</a><a href="#capacity">Plan capacity</a></nav>
+        <p>Select CSV Recording, press <strong>Stop</strong> if it is recording, wait for the storage operation to finish, then expand <strong>CSV Settings</strong>. Use Configure mode when Nova prevents editing. The owning job must be active. A field that appears editable is not permission to change the structure of an existing CSV.</p>
+        <figure class="figure"><a href="assets/screenshots/screenshot-9.png" target="_blank" rel="noopener"><img src="assets/screenshots/screenshot-9-panel.png" alt="CSV Settings showing Configure-mode recording, filename, delimiter, formula protection and maximum file size" loading="lazy" width="824" height="1221"></a><figcaption>Figure 3. CSV Settings expanded. Record in Configure mode is deliberately enabled in this example; its default is off. Stop recording before editing.</figcaption></figure>
+        <h2 id="settings">1. All CSV settings</h2>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="CSV settings reference"><table>
+          <thead><tr><th scope="col">Setting</th><th scope="col">Default / valid values</th><th scope="col">Meaning and recommendation</th></tr></thead>
+          <tbody>
+            <tr><td>Record in Configure mode</td><td>Off. Checkbox: off or on.</td><td>Off: only Running-mode inspections are recorded. Entering Configure mode keeps recording enabled but suspends writes. On: eligible Configure-mode inspections are also recorded. Stop, change this setting and press Record again to save the new recording intent. This setting alone does not require clearing the existing file.</td></tr>
+            <tr><td>CSV file name</td><td><code>inspection-results.csv</code><br>Maximum 80 bytes; use simple ASCII characters.</td><td>Start with a letter or digit and end with lowercase <code>.csv</code>. Use only letters, digits, dots, underscores or hyphens; no spaces, path separators or consecutive dots. Example: <code>job1-batch-2026-12-01.csv</code>. This names a camera-local file, not a PC folder or network path. Use distinct filenames for different jobs.</td></tr>
+            <tr><td>CSV delimiter</td><td>Comma <code>,</code><br>Also accepts semicolon <code>;</code>, an actual tab character, or vertical bar <code>|</code>.</td><td>The single character separating columns. Use the same delimiter when importing into a spreadsheet. Do not enter the word "tab", the two characters <code>\t</code>, or extra spaces. Comma or semicolon is usually easiest to enter and import.</td></tr>
+            <tr><td>Protect spreadsheet formulas</td><td>On. Checkbox: on or off.</td><td>Adds a leading apostrophe to text beginning with <code>=</code>, <code>+</code>, <code>-</code> or <code>@</code>, including after leading whitespace. This reduces the risk of text being interpreted as a spreadsheet formula. Leave on for normal use; see below for limits.</td></tr>
+            <tr><td>Maximum file size (MB)</td><td>10. Whole numbers from 1 to 20.</td><td>The CSV is not allowed to grow beyond this limit. Recording stops before a row that would exceed it is written. Download and verify the data, then clear the CSV before recording again. No automatic new file is created. The limit uses 1 MB = 1,048,576 bytes.</td></tr>
+          </tbody>
+        </table></div>
+        <h2 id="formulas">2. What spreadsheet protection changes</h2>
+        <p>With protection enabled, text such as <code>=1+1</code> is exported as <code>'=1+1</code>. Column names receive the same protection. A genuine numeric result such as <code>-12.5</code> remains numeric; a text result containing <code>-12.5</code> receives the apostrophe. The on-screen preview shows the original value, so it may not display the apostrophe found in the CSV.</p>
+        <div class="callout warn"><strong>Protection is not a complete spreadsheet security policy</strong><p>Import files as data and do not enable formulas or external content from untrusted inspection text. The setting does not preserve leading zeros or prevent a spreadsheet from rounding long numeric-looking identifiers. Import OCR and barcode columns explicitly as Text.</p></div>
+        <h2 id="change">3. Change settings without losing data</h2>
+        <p>The recorder checks that an existing file matches the filename, delimiter, protection setting, size limit, selected sources, column names and column order. Even increasing the size limit changes the saved file settings. Incompatible rows are not deliberately appended to an established file.</p>
+        <ol class="steps">
+          <li>At a planned break, stop incoming inspections and let the recorded quantity settle. Press <strong>Stop</strong> and wait for the storage operation to finish.</li>
+          <li><strong>Download the current CSV and verify it.</strong> Keep a named archive outside the camera.</li>
+          <li>If changing the file structure, press <strong>Clear</strong> and confirm while the old file/settings are still selected. Wait for <strong>File cleared</strong>.</li>
+          <li>Change the settings and source list. For a new batch, enter a meaningful new filename now.</li>
+          <li>Save the Nova configuration, press <strong>Record</strong>, and verify a controlled inspection and its downloaded values.</li>
+        </ol>
+        <div class="callout danger"><strong>Changing the filename is not a file browser</strong><p>After a file has been prepared in the current session, changing its name alone may be rejected as a settings change. Clear acts on the established recording file, even if a different name has been entered in the form. Download first and clear before editing. The UI has no list for retrieving older files left under other names.</p></div>
+        <p>If settings were changed accidentally, restore the original settings and sources to resume the same file. When the plugin has not yet established a file in the current session, a new unused filename can avoid an incompatible file; retain the old data and involve service if it cannot be downloaded through the tool.</p>
+        <h2 id="capacity">4. Plan storage and collection intervals</h2>
+        <p>Record a representative sample and compare the file size with the recorded quantity. Larger text results, more columns and higher inspection rates fill the file sooner. Plan downloads with margin before the limit, and use only the columns needed for your process.</p>
+        <p>As a rough example, 10 MB at 200 bytes per record holds about 52,000 records, slightly fewer after the header. At 10 records per second this is about 87 minutes. Actual record sizes and storage throughput vary; this is a planning example, not a performance guarantee.</p>
+        <nav class="page-links" aria-label="Adjacent chapters"><a href="setup.html">Previous: Installation &amp; Setup</a><a href="sources.html">Next: Result Sources</a></nav>
+        <footer class="footer">SICK | Nova Result Recording 1.0.0 | User manual 1.0.0</footer>
+      </article>
+    </main>
+  </div>
+</body>
+</html>

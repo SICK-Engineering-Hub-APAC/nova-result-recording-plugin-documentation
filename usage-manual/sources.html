@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Configure CSV columns, inspection metadata, OCR and barcode result sources in Nova Result Recording.">
+  <link rel="canonical" href="https://sick-engineering-hub-apac.github.io/nova-result-recording-plugin-documentation/usage-manual/sources.html">
+  <link rel="icon" type="image/png" href="assets/images/sick-s-logo.png">
+  <title>Result Sources | Nova Result Recording | SICK</title>
+  <link rel="stylesheet" href="assets/css/manual.css">
+  <script src="assets/js/manual.js" defer></script>
+</head>
+<body data-page="sources.html">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Manual navigation"></aside>
+    <main class="main">
+      <header class="topbar"><button id="mobileMenu" class="mobile-menu" type="button" aria-controls="sidebar" aria-expanded="false">Menu</button><div class="title">Result Sources</div><span class="meta">User manual 1.0.0</span></header>
+      <article class="content" id="content">
+        <header class="page-heading"><p class="eyebrow">Configure the plugin</p><h1>Result Sources</h1><p class="lead">Build the CSV one column at a time, combining inspection information with results from your Nova tools.</p></header>
+        <nav class="toc-mini" aria-label="On this page"><strong>On this page</strong><a href="#columns">Column controls</a><a href="#metadata">Inspection information</a><a href="#tools">Tool results</a><a href="#example">Worked example</a></nav>
+        <h2 id="columns">1. Configure columns</h2>
+        <p>Stop recording and expand <strong>Result Sources</strong>. A new tool has one source row: <strong>Time</strong>, with the column name <strong>Time</strong>. The order of the source rows is the order of the CSV columns, excluding rows set to None.</p>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Result source controls"><table>
+          <thead><tr><th scope="col">Control</th><th scope="col">How to use it</th></tr></thead>
+          <tbody>
+            <tr><td>Column 1, Column 2, ...</td><td>A source row's position in the configuration, not its exported header. Up to 64 rows are supported.</td></tr>
+            <tr><td>Result source N</td><td>Select inspection metadata or a compatible output from a tool in the job. Choose the exact result you need, not just the tool name. Available tool outputs depend on the job.</td></tr>
+            <tr><td>Column name N</td><td>The header in the CSV and preview. Use a unique non-empty name, up to 128 bytes (128 simple ASCII characters). Leading/trailing whitespace is trimmed; control characters and line breaks are not allowed. For non-ASCII names, the byte limit can allow fewer characters. Include units where useful, such as <code>CycleTime_ms</code>.</td></tr>
+            <tr><td>None</td><td>Omits this row entirely from the CSV; it does not create an empty column. At least one row must select a real source.</td></tr>
+            <tr><td>Add source</td><td>Adds a row at the end, initially None with the name <code>ColumnN</code>. Available only when stopped, not busy, below 64 rows and without an established CSV structure. Download and clear existing data first.</td></tr>
+            <tr><td>Remove</td><td>Removes that source row and moves subsequent rows up. It does not remove a Nova analysis tool. At least one source row must remain. Stop and download/clear the established CSV before removing sources.</td></tr>
+          </tbody>
+        </table></div>
+        <figure class="figure"><a href="assets/screenshots/screenshot-3.png" target="_blank" rel="noopener"><img src="assets/screenshots/screenshot-3-panel.png" alt="Result source dropdown with Time, Image number, Job ID, Overall result and tool outputs" loading="lazy" width="759" height="1215"></a><figcaption>Figure 4. The source list mixes built-in inspection information and available tool results. The older counter label in this capture is now Recorded quantity.</figcaption></figure>
+        <h2 id="metadata">2. Built-in inspection information</h2>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Inspection metadata source meanings"><table>
+          <thead><tr><th scope="col">Source label</th><th scope="col">What is written</th><th scope="col">When to use it</th></tr></thead>
+          <tbody>
+            <tr><td>Time</td><td>Camera date/time text captured when the recording tool processes the inspection. It is not the image acquisition timestamp.</td><td>Human-readable traceability. Check the camera clock and time configuration before recording.</td></tr>
+            <tr><td>Image number</td><td>Frame number supplied by the inspection's image metadata.</td><td>Relate a row to an acquired image. This is not a CSV row number and need not be continuous across recording gaps or restarts.</td></tr>
+            <tr><td>Job ID</td><td>The inspection job's identifier.</td><td>Identify the job that produced the result.</td></tr>
+            <tr><td>Job name</td><td>The inspection job's name at execution.</td><td>Make an exported file easier to recognize.</td></tr>
+            <tr><td>Overall result</td><td><code>PASS</code> or <code>FAIL</code> from Nova's analyzed inspection.</td><td>Distinguish accepted and rejected inspections. Selecting this column does not filter records.</td></tr>
+            <tr><td>Unix time (ms)</td><td>Camera Unix timestamp in milliseconds when the tool executes.</td><td>Machine-readable wall-clock time. Its accuracy depends on the camera clock; it is not the same as acquisition time.</td></tr>
+            <tr><td>Acquisition time (us)</td><td>The image acquisition timestamp in microseconds on the device's uptime time base.</td><td>Compare acquisition timing within the same camera runtime. Do not interpret it as a calendar date or compare it across reboots as continuous wall-clock time.</td></tr>
+            <tr><td>Cycle time (ms)</td><td>Cycle time reported by Nova's overall inspection result, in milliseconds.</td><td>Monitor inspection processing time. It is not the delay between rows, CSV write time or download time.</td></tr>
+          </tbody>
+        </table></div>
+        <h2 id="tools">3. Tool results and supported values</h2>
+        <p>A tool result is shown as a tool/result pair, for example <strong>AI OCR Pretrained/Text result</strong>. Results can come from analysis tools or result tools, including an already configured Result String. The recorder saves the selected result; it does not improve OCR, validate a barcode, or change the upstream tool.</p>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Supported result types"><table>
+          <thead><tr><th scope="col">Value</th><th scope="col">CSV representation / restriction</th></tr></thead>
+          <tbody>
+            <tr><td>Integer or decimal number</td><td>Numeric text. Invalid non-finite numbers stop recording.</td></tr>
+            <tr><td>Boolean</td><td><code>true</code> or <code>false</code>. This is distinct from the Overall result source's PASS/FAIL text.</td></tr>
+            <tr><td>Text</td><td>The selected text result. Missing values produce an empty cell. Text after conversion is limited to 64 KiB per selected tool result.</td></tr>
+            <tr><td>Point</td><td><code>x;y</code> inside one cell. Coordinate units follow the originating tool.</td></tr>
+            <tr><td>Array</td><td>Up to 1,024 values joined with semicolons inside one cell. These semicolons are not extra CSV columns. Arrays of supported numbers, booleans, text or Points are accepted.</td></tr>
+            <tr><td>Nested or structured data, images</td><td>Not supported as recorded values. Select a simple scalar, a supported array or a Point instead.</td></tr>
+          </tbody>
+        </table></div>
+        <p>If you rename, remove or replace an upstream tool, review its selected result references and run a test before production. An empty cell can mean a missing tool result; it is not by itself proof of a PASS or FAIL inspection.</p>
+        <h2 id="example">4. Example: time, OCR, barcode and cycle time</h2>
+        <p>This example matches the supplied inspection job. Your tool names and available result labels may differ.</p>
+        <ol class="steps">
+          <li>Configure and test <strong>AI OCR Pretrained</strong> and <strong>2D Code DPM</strong> in Nova. Check the results in those tools first.</li>
+          <li>With recording stopped and no established CSV, keep Column 1 as <strong>Time</strong> with the name <strong>Time</strong>.</li>
+          <li>Select <strong>Add source</strong>. Set Result source 2 to <strong>AI OCR Pretrained/Text result</strong> and Column name 2 to <strong>OCR Text</strong>.</li>
+          <li>Add Column 3 with <strong>2D Code DPM/Code content</strong> and the name <strong>Barcode</strong>.</li>
+          <li>Add Column 4 with <strong>Cycle time (ms)</strong> and the name <strong>Cycle Time</strong>. Optionally add Overall result as another column.</li>
+          <li>Review the preview headings, save the Nova configuration, press Record and verify known test pieces. Import OCR Text and Barcode as Text when checking the download.</li>
+        </ol>
+        <figure class="figure"><a href="assets/screenshots/screenshot-4.png" target="_blank" rel="noopener"><img src="assets/screenshots/screenshot-4-panel.png" alt="Time and AI OCR Pretrained Text result configured as two CSV columns" loading="lazy" width="759" height="1218"></a><figcaption>Figure 5. A selected source and its CSV column name are separate fields.</figcaption></figure>
+        <figure class="figure"><a href="assets/screenshots/screenshot-11.png" target="_blank" rel="noopener"><img src="assets/screenshots/screenshot-11-panel.png" alt="Four configured source rows for Time, OCR Text, Barcode and Cycle Time beneath a populated preview" loading="lazy" width="761" height="1216"></a><figcaption>Figure 6. The four-column example. Settings are locked during recording; the preview shows newest records first. This earlier capture uses the old counter and size labels.</figcaption></figure>
+        <div class="callout"><strong>Keep column meanings stable</strong><p>Do not reuse a header for a different source in an existing file. Download and clear before changing the source selection, names or order. The recorder checks saved source settings, not just the visible header text.</p></div>
+        <nav class="page-links" aria-label="Adjacent chapters"><a href="configuration.html">Previous: CSV Settings</a><a href="operations.html">Next: Recording &amp; Monitoring</a></nav>
+        <footer class="footer">SICK | Nova Result Recording 1.0.0 | User manual 1.0.0</footer>
+      </article>
+    </main>
+  </div>
+</body>
+</html>

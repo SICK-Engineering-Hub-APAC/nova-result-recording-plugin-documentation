@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="SICK Nova Result Recording 1.0.0 user manual: configure, record, monitor and download inspection results on a SICK Inspector camera.">
+  <link rel="canonical" href="https://sick-engineering-hub-apac.github.io/nova-result-recording-plugin-documentation/usage-manual/index.html">
+  <link rel="icon" type="image/png" href="assets/images/sick-s-logo.png">
+  <title>Overview &amp; Quick Start | Nova Result Recording | SICK</title>
+  <link rel="stylesheet" href="assets/css/manual.css">
+  <script src="assets/js/manual.js" defer></script>
+</head>
+<body data-page="index.html">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Manual navigation"></aside>
+    <main class="main">
+      <header class="topbar"><button id="mobileMenu" class="mobile-menu" type="button" aria-controls="sidebar" aria-expanded="false">Menu</button><div class="title">Overview &amp; Quick Start</div><span class="meta">User manual 1.0.0</span></header>
+      <article class="content" id="content">
+        <header class="page-heading"><p class="eyebrow">SICK / End-user manual / 1.0.0</p><h1>Nova Result Recording</h1><p class="lead">Save selected inspection results as a CSV file directly on your SICK Inspector camera, using the <strong>CSV Recording</strong> tool in Nova.</p></header>
+        <nav class="toc-mini" aria-label="On this page"><strong>On this page</strong><a href="#purpose">Purpose</a><a href="#quick-start">Quick start</a><a href="#boundaries">Important limits</a></nav>
+        <h2 id="purpose">1. What the plugin does</h2>
+        <p>Nova Result Recording is a <strong>Nova Result plugin</strong>, not a separate PC application. In Nova's <strong>Results</strong> category it appears as <strong>CSV Recording</strong>. It records selected analysis-tool results, result-tool outputs and inspection information in a camera-local CSV file that you can download through your browser.</p>
+        <p>Choose your columns, press <strong>Record</strong>, and monitor the recorded quantity, file size and latest ten records. Both PASS and FAIL inspections can be recorded. The selected sources determine what is saved; camera images are not saved by this plugin.</p>
+        <p><a href="https://apppool.cloud.sick.com/publications/991dfe04-cce9-4e02-bb4d-2690716af617" target="_blank" rel="noopener noreferrer">Download Nova Result Recording from SICK AppPool</a></p>
+        <div class="callout"><strong>Two names, one plugin</strong><p><strong>Nova Result Recording</strong> is the system name. <strong>CSV Recording</strong> is the name you select and operate in Nova. This manual and the application both have version <strong>1.0.0</strong>.</p></div>
+        <figure class="figure"><a href="assets/screenshots/screenshot-6.png" target="_blank" rel="noopener"><img src="assets/screenshots/screenshot-6-panel.png" alt="CSV Recording preview with time and OCR results on the camera" loading="lazy" width="760" height="1218"></a><figcaption>CSV Recording in Nova. This earlier capture uses Recorded this session and bytes; the current UI uses Recorded quantity and KB/MB/GB. See <a href="reference.html#about">screenshot notes</a>.</figcaption></figure>
+        <h2 id="quick-start">2. Quick start</h2>
+        <ol class="steps">
+          <li><strong>Prepare Nova.</strong> Install the plugin on the camera, open Nova and select the inspection job that will own the recorder.</li>
+          <li><strong>Add CSV Recording.</strong> Select it from the Results tools. Configure the analysis tools that supply your required results.</li>
+          <li><strong>Choose Result Sources.</strong> Start with Time, then add the inspection information and tool results you need. Give every included column a unique, descriptive name.</li>
+          <li><strong>Review CSV Settings.</strong> Check the filename, delimiter, spreadsheet protection and size limit. Leave Record in Configure mode off for production-only recording.</li>
+          <li><strong>Press Record.</strong> Wait for preparation to finish. In Configure mode, the default status is Waiting for Running mode.</li>
+          <li><strong>Run controlled inspections.</strong> Use Nova's normal acquisition controls in Running mode. Check that Recorded quantity and File size increase and that the preview contains the expected results.</li>
+          <li><strong>Preserve the data.</strong> At a planned break, stop inspections, press Stop, wait for the storage operation to finish, then Download. Check the downloaded file before using Clear.</li>
+        </ol>
+        <h2 id="boundaries">3. Important limits</h2>
+        <div class="callout warn"><strong>Record does not start the camera</strong><p>The plugin only records eligible completed inspections from its active owning job. It does not start acquisition, generate triggers or change the job's PASS/FAIL result.</p></div>
+        <ul>
+          <li><strong>One CSV Recording tool per job:</strong> use up to 64 source rows, with at least one source selected.</li>
+          <li><strong>Finite camera storage:</strong> the file limit is 1 to 20 MB, default 10 MB. There is no automatic rollover or oldest-record deletion.</li>
+          <li><strong>Downloads pause recording:</strong> inspections during a pause are not backfilled. Use a planned production break when every result matters.</li>
+          <li><strong>Record is persistent:</strong> recording can restart after an app reload or camera reboot. Press Stop to save a disabled recording state.</li>
+          <li><strong>No communication outputs:</strong> the recorder does not publish its saved data as outputs to Nova communication tools.</li>
+        </ul>
+        <div class="callout danger"><strong>Download before deleting or servicing</strong><p>Clear permanently empties the camera CSV. Uninstalling the application or resetting the camera may also remove stored files. Keep verified copies outside the camera.</p></div>
+        <h2 id="chapters">4. Find your task</h2>
+        <ul class="chapter-list">
+          <li><a href="setup.html">Installation &amp; Setup</a>: prepare the camera, add the tool and validate the first recording.</li>
+          <li><a href="configuration.html">CSV Settings</a>: every setting, valid values, defaults and safe changes.</li>
+          <li><a href="sources.html">Result Sources</a>: column meanings, metadata and a worked OCR/barcode example.</li>
+          <li><a href="operations.html">Recording &amp; Monitoring</a>: controls, status, operating modes, jobs and restarts.</li>
+          <li><a href="data.html">Download &amp; Data Care</a>: export, spreadsheet import, clear, resume and backup.</li>
+          <li><a href="troubleshooting.html">Troubleshooting</a>: symptoms, error messages and safe recovery.</li>
+          <li><a href="reference.html">Reference &amp; Checklist</a>: shift checklist, limits and terminology.</li>
+        </ul>
+        <nav class="page-links" aria-label="Adjacent chapters"><a href="setup.html">Next: Installation &amp; Setup</a></nav>
+        <footer class="footer">SICK | Nova Result Recording 1.0.0 | User manual 1.0.0</footer>
+      </article>
+    </main>
+  </div>
+</body>
+</html>

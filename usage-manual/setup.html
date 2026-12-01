@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Install Nova Result Recording and add CSV Recording to an Inspector camera's Nova job.">
+  <link rel="canonical" href="https://sick-engineering-hub-apac.github.io/nova-result-recording-plugin-documentation/usage-manual/setup.html">
+  <link rel="icon" type="image/png" href="assets/images/sick-s-logo.png">
+  <title>Installation &amp; Setup | Nova Result Recording | SICK</title>
+  <link rel="stylesheet" href="assets/css/manual.css">
+  <script src="assets/js/manual.js" defer></script>
+</head>
+<body data-page="setup.html">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Manual navigation"></aside>
+    <main class="main">
+      <header class="topbar"><button id="mobileMenu" class="mobile-menu" type="button" aria-controls="sidebar" aria-expanded="false">Menu</button><div class="title">Installation &amp; Setup</div><span class="meta">User manual 1.0.0</span></header>
+      <article class="content" id="content">
+        <header class="page-heading"><p class="eyebrow">Start here</p><h1>Installation &amp; Setup</h1><p class="lead">Prepare the camera and add the recording tool to the job you want to monitor.</p></header>
+        <nav class="toc-mini" aria-label="On this page"><strong>On this page</strong><a href="#before">Before you start</a><a href="#install">Install</a><a href="#add">Add the tool</a><a href="#test">Acceptance check</a></nav>
+        <h2 id="before">1. Before you start</h2>
+        <ul>
+          <li>A SICK Inspector camera with Nova installed and operational.</li>
+          <li>A computer with a browser supported by your installed Nova version and network access to the camera.</li>
+          <li>Permission to install camera applications, edit the Nova job and change operating mode. Follow your site's access rules; the plugin has no separate user account or login.</li>
+          <li>A working inspection job with the analysis or result tools you want to record. OCR and barcode tools are examples, not mandatory dependencies.</li>
+          <li>Available camera storage, a verified camera/job backup and a planned commissioning window.</li>
+          <li>Internet access on the download computer for AppPool and this online manual. Recording itself takes place on the camera.</li>
+        </ul>
+        <div class="callout"><strong>Compatibility</strong><p>The supplied screenshots show an InspectorP611. They are examples, not a compatibility list. Check the AppPool publication and your camera/Nova documentation for supported camera models, firmware, Nova versions and licensing before installing. This manual does not establish a minimum firmware or Nova version.</p></div>
+        <h2 id="install">2. Download and install</h2>
+        <ol class="steps">
+          <li><strong>Back up first.</strong> Preserve the existing Nova configuration and any CSV data. Arrange a safe interruption of inspection if installation requires an app restart.</li>
+          <li><strong>Open the official publication.</strong> Go to <a href="https://apppool.cloud.sick.com/publications/991dfe04-cce9-4e02-bb4d-2690716af617" target="_blank" rel="noopener noreferrer">Nova Result Recording on SICK AppPool</a>. Sign in if requested and obtain the version 1.0.0 package appropriate for your installation.</li>
+          <li><strong>Install on the Inspector camera.</strong> Use the application installation method specified by the AppPool publication and the camera's operating instructions. Install the plugin alongside Nova on the camera, not as a standalone PC application. Complete any required restart.</li>
+          <li><strong>Open Nova.</strong> Enter the camera's configured address in your browser and sign in with an authorized Nova account if prompted. Do not copy the example IP address from the screenshots.</li>
+          <li><strong>Confirm availability.</strong> In Configure mode, open Jobs and check that CSV Recording appears under Results &gt; Add tool. If it is absent, verify installation and compatibility before continuing.</li>
+        </ol>
+        <p>Installer names and installation screens vary with the camera and Nova release. Use the supported device-specific procedure rather than changing camera files manually.</p>
+        <h2 id="add">3. Add CSV Recording to your job</h2>
+        <ol class="steps">
+          <li>Select <strong>Configure</strong> in Nova and open <strong>Jobs</strong>.</li>
+          <li>Select the intended job from the job selector. This becomes the recorder's <strong>owning job</strong>.</li>
+          <li>Under <strong>Results</strong>, select <strong>Add tool</strong>, then <strong>CSV Recording</strong>. Only one instance can be added to a job.</li>
+          <li>Select the new tool in the job tree. The right-hand panel contains Record, Download, Clear, the preview, CSV Settings and Result Sources.</li>
+          <li>Configure your <a href="sources.html">Result Sources</a> and <a href="configuration.html">CSV Settings</a>. Save the Nova job/configuration using Nova's normal Save procedure.</li>
+        </ol>
+        <figure class="figure"><a href="assets/screenshots/screenshot-1.png" target="_blank" rel="noopener"><img src="assets/screenshots/screenshot-1.png" alt="Nova Jobs view with Results, Add tool, and CSV Recording in the tool menu" loading="lazy" width="2558" height="1351"></a><figcaption>Figure 1. Add CSV Recording from the Results category, not Communication.</figcaption></figure>
+        <figure class="figure"><a href="assets/screenshots/screenshot-2.png" target="_blank" rel="noopener"><img src="assets/screenshots/screenshot-2-panel.png" alt="New CSV Recording tool with Time as the initial result source" loading="lazy" width="760" height="1218"></a><figcaption>Figure 2. Initial tool layout. This earlier capture uses Recorded this session and byte units; the current labels are Recorded quantity and KB/MB/GB.</figcaption></figure>
+        <h2 id="test">4. Verify before production</h2>
+        <ol class="steps">
+          <li>Choose a test filename and confirm every column is needed and clearly named. Do not mix commissioning records with production data.</li>
+          <li>Press <strong>Record</strong> and wait for preparation. By default, Configure mode shows <strong>Waiting for Running mode</strong>.</li>
+          <li>Switch to <strong>Run</strong> and generate a small known number of inspections using Nova's normal acquisition or trigger controls.</li>
+          <li>Check the quantity, file size and newest preview row. Test both a PASS and a FAIL inspection if the job supports them; add Overall result to see the distinction in the CSV.</li>
+          <li>Stop incoming inspections, allow the quantity to settle, press <strong>Stop</strong>, and wait for completion. Download and open the CSV. Check headings, row count and sample values against the inspections.</li>
+          <li>Archive the test file. Clear it only after verification, select the intended production settings, save the Nova configuration, then press Record and verify recording in Running mode.</li>
+        </ol>
+        <div class="callout warn"><strong>Keep commissioning and production separate</strong><p>Record in Configure mode is off by default. Enable it only when you intentionally want configuration/test inspections recorded, and disable it again before production if those records should be excluded.</p></div>
+        <nav class="page-links" aria-label="Adjacent chapters"><a href="index.html">Previous: Overview</a><a href="configuration.html">Next: CSV Settings</a></nav>
+        <footer class="footer">SICK | Nova Result Recording 1.0.0 | User manual 1.0.0</footer>
+      </article>
+    </main>
+  </div>
+</body>
+</html>

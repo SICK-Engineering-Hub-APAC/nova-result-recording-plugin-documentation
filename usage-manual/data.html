@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Download, import, archive, clear and safely resume Nova Result Recording CSV files.">
+  <link rel="canonical" href="https://sick-engineering-hub-apac.github.io/nova-result-recording-plugin-documentation/usage-manual/data.html">
+  <link rel="icon" type="image/png" href="assets/images/sick-s-logo.png">
+  <title>Download &amp; Data Care | Nova Result Recording | SICK</title>
+  <link rel="stylesheet" href="assets/css/manual.css">
+  <script src="assets/js/manual.js" defer></script>
+</head>
+<body data-page="data.html">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Manual navigation"></aside>
+    <main class="main">
+      <header class="topbar"><button id="mobileMenu" class="mobile-menu" type="button" aria-controls="sidebar" aria-expanded="false">Menu</button><div class="title">Download &amp; Data Care</div><span class="meta">User manual 1.0.0</span></header>
+      <article class="content" id="content">
+        <header class="page-heading"><p class="eyebrow">Operate the plugin</p><h1>Download &amp; Data Care</h1><p class="lead">Keep a verified copy outside the camera before clearing, upgrading or servicing.</p></header>
+        <nav class="toc-mini" aria-label="On this page"><strong>On this page</strong><a href="#download">Download</a><a href="#import">Import CSV</a><a href="#clear">Clear</a><a href="#resume">Resume</a><a href="#storage">Storage and backup</a></nav>
+        <h2 id="download">1. Download the CSV</h2>
+        <ol class="steps">
+          <li>Select the owning job and open CSV Recording. Confirm the displayed filename and that File size is greater than zero.</li>
+          <li>For a controlled end-of-batch export, stop incoming inspections, allow the quantity to settle, press <strong>Stop</strong> and wait for storage to finish.</li>
+          <li>Press <strong>Download</strong>. Keep this page and job selected until the operation completes. The browser receives the whole current CSV, not just the ten preview rows.</li>
+          <li>When <strong>Download ready</strong> appears, check your browser's download list or selected save location. The downloaded filename uses the configured CSV name; your browser may add a suffix for duplicate names.</li>
+          <li>Open/import the downloaded file and verify its headings, record count and sample values. Archive it with enough job, date and batch information to identify it later.</li>
+        </ol>
+        <div class="callout warn"><strong>A download while recording creates a capture gap</strong><p>Download is allowed while recording once data exists. The plugin pauses recording, cancels pending rows, reads a stable file and requests continuation afterward. Inspections during that pause are not recorded or backfilled. Use a planned break if every inspection must be retained.</p></div>
+        <p>If recording was already stopped, Download leaves it stopped. A normal active-recording download requests automatic continuation, but continuation can still fail if settings or storage checks fail. Check the button, status and increasing quantity after the download; Download ready alone is not proof of resumed recording.</p>
+        <p>If a download is abandoned, an enabled recorder is designed to attempt recovery after about 30 seconds without further chunk requests. Do not rely on this as confirmation: reconnect and check. If the transfer fails, the CSV is not automatically cleared. Stop recording and retry before taking destructive action.</p>
+        <h2 id="import">2. Open the file correctly</h2>
+        <ol class="steps">
+          <li>Use your spreadsheet's <strong>From Text/CSV</strong> or equivalent import command, rather than relying on double-click defaults.</li>
+          <li>Select UTF-8 where an encoding is requested and choose the same delimiter used in CSV Settings.</li>
+          <li>Import OCR, barcode, serial number and other identifier columns as <strong>Text</strong>. This preserves leading zeros and prevents long identifiers from being rounded or shown in scientific notation.</li>
+          <li>Review the preview before loading. Keep the original downloaded file unchanged; save analysis or edited copies separately.</li>
+        </ol>
+        <p>The first record is the header. Data is appended in recording order, oldest first; the Nova preview reverses this and shows newest first. Fields containing the delimiter, quotes or line breaks are quoted, and embedded quotes are doubled. A quoted multiline cell can occupy several physical text lines, so line counting is not a reliable CSV record count.</p>
+        <p>Example with a comma delimiter and illustrative values:</p>
+        <pre><code>Time,OCR Text,Barcode,Cycle Time
+Dec 01 2026 09:16:20.395,PART-000123,001234567890,790.0
+Dec 01 2026 09:16:21.217,"PART, SAMPLE",001234567891,788.0</code></pre>
+        <p>Arrays and Points use semicolons <em>inside a cell</em>. If your CSV delimiter is also semicolon, normal CSV quoting keeps that value in one column. Spreadsheet formula protection can add an apostrophe to exported text; see <a href="configuration.html#formulas">Protect spreadsheet formulas</a>.</p>
+        <h2 id="clear">3. Clear the camera file</h2>
+        <ol class="steps">
+          <li><strong>Download and verify first.</strong> A successful button click is not a verified backup.</li>
+          <li>Press <strong>Stop</strong> and wait for storage to finish. Confirm the current filename before changing any settings.</li>
+          <li>Press <strong>Clear</strong>. At <strong>Clear this CSV permanently?</strong>, select <strong>Clear</strong> to proceed or <strong>Cancel</strong> to keep the data.</li>
+          <li>Wait for <strong>File cleared</strong>. Recorded quantity becomes zero, File size becomes 0 KB and the preview is empty. The current source/settings choices remain available for reuse.</li>
+          <li>Make any required changes, then press <strong>Record</strong> to start again. The new CSV header is written with the first saved data row.</li>
+        </ol>
+        <figure class="figure"><a href="assets/screenshots/screenshot-7.png" target="_blank" rel="noopener"><img src="assets/screenshots/screenshot-7-panel.png" alt="Clear this CSV permanently confirmation with Clear and Cancel buttons" loading="lazy" width="759" height="1215"></a><figcaption>Figure 10. Clearing requires a separate confirmation. This earlier capture uses the old counter and file-size labels.</figcaption></figure>
+        <div class="callout danger"><strong>Clear cannot be undone in the plugin</strong><p>It empties the established CSV and its resume information, not merely the preview. It does not delete your downloaded copies. Changing the filename in the form before Clear does not reliably redirect this action to a different file.</p></div>
+        <h2 id="resume">4. Resume an existing file</h2>
+        <p>Press Record with the original settings. The plugin checks the file's saved source information, header, record structure and committed size. Compatible data remains in place and new rows are appended. An incompatible or incomplete file is not intentionally overwritten by Record.</p>
+        <h3>When Resume existing CSV is requested</h3>
+        <p>An older CSV may have no saved source settings even though its header and records are valid. The tool asks: <strong>This CSV has no saved source settings. Resume with the currently selected sources?</strong></p>
+        <ol class="steps">
+          <li>Preserve a downloaded copy when available.</li>
+          <li>Compare the selected sources, names, order and delimiter with the original recording setup. Identical headings alone cannot prove that the same tool outputs were used.</li>
+          <li>Choose <strong>Resume existing CSV</strong> only when the meanings match. Otherwise choose <strong>Cancel</strong>, restore the original settings, or archive and clear the file for a new recording.</li>
+          <li>Check quantity and new values after recording begins. Never confirm just to bypass an unexplained mismatch.</li>
+        </ol>
+        <h2 id="storage">5. Camera storage and backups</h2>
+        <p>The CSV is stored in the application's private camera storage. A matching <code>.csv.schema</code> companion file holds resume information, and per-job files hold recording intent and parameters. Leave these together and do not edit them or write to the CSV with another application.</p>
+        <p>The browser Download action exports only the CSV, not a complete application-state backup. Save the Nova job/configuration separately with Nova's supported backup procedure. Before an upgrade, reinstall, uninstall or reset, preserve all required data and consult the camera's supported backup/restore procedure.</p>
+        <div class="callout warn"><strong>Reinstallation is not a backup strategy</strong><p>Resume after reinstall works only if the camera preserves the necessary application files and the job/settings remain compatible. Uninstalling or resetting may delete them. The plugin does not offer a CSV upload/restore function, automatic network archive or automatic file rotation.</p></div>
+        <nav class="page-links" aria-label="Adjacent chapters"><a href="operations.html">Previous: Recording &amp; Monitoring</a><a href="troubleshooting.html">Next: Troubleshooting</a></nav>
+        <footer class="footer">SICK | Nova Result Recording 1.0.0 | User manual 1.0.0</footer>
+      </article>
+    </main>
+  </div>
+</body>
+</html>

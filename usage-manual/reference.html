@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Nova Result Recording limits, operator checklist, terminology and documentation version information.">
+  <link rel="canonical" href="https://sick-engineering-hub-apac.github.io/nova-result-recording-plugin-documentation/usage-manual/reference.html">
+  <link rel="icon" type="image/png" href="assets/images/sick-s-logo.png">
+  <title>Reference &amp; Checklist | Nova Result Recording | SICK</title>
+  <link rel="stylesheet" href="assets/css/manual.css">
+  <script src="assets/js/manual.js" defer></script>
+</head>
+<body data-page="reference.html">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Manual navigation"></aside>
+    <main class="main">
+      <header class="topbar"><button id="mobileMenu" class="mobile-menu" type="button" aria-controls="sidebar" aria-expanded="false">Menu</button><div class="title">Reference &amp; Checklist</div><span class="meta">User manual 1.0.0</span></header>
+      <article class="content" id="content">
+        <header class="page-heading"><p class="eyebrow">Support</p><h1>Reference &amp; Checklist</h1><p class="lead">A compact reference for shift handover, commissioning and service.</p></header>
+        <nav class="toc-mini" aria-label="On this page"><strong>On this page</strong><a href="#checklist">Daily checklist</a><a href="#limits">Limits</a><a href="#terms">Terms</a><a href="#about">About this manual</a></nav>
+        <h2 id="checklist">1. Daily operator checklist</h2>
+        <h3>Before recording</h3>
+        <ul><li>Correct camera and owning job selected.</li><li>Correct filename, source mapping, column names and size limit.</li><li>Camera clock checked where date/time traceability matters.</li><li>Production uses Run; Configure-mode recording is off unless intentionally required.</li><li>Previous CSV archived where needed; enough capacity remains for the planned interval.</li><li>Record enabled and a controlled inspection verified in the preview.</li></ul>
+        <h3>During recording</h3>
+        <ul><li>Recorded quantity and file size increase as expected.</li><li>No waiting, storage, metadata or queue warnings are present.</li><li>Newest values are plausible for the current process.</li><li>Download/clear is scheduled before reaching the file limit.</li></ul>
+        <h3>At handover or end of batch</h3>
+        <ul><li>Pause incoming inspections before stopping or exporting when completeness matters.</li><li>Download and verify the full CSV; archive it with job/batch/date information.</li><li>Clear only after confirming the archive is readable.</li><li>Agree whether recording should remain enabled or be stopped; verify the final state.</li><li>Record any known gaps, faults, mode/job changes or restarts for the next operator.</li></ul>
+        <h2 id="limits">2. Limits at a glance</h2>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Plugin limits"><table>
+          <thead><tr><th scope="col">Item</th><th scope="col">Version 1.0.0</th></tr></thead>
+          <tbody>
+            <tr><td>Host</td><td>Nova Result plugin on a SICK Inspector camera; UI tool name CSV Recording.</td></tr>
+            <tr><td>Instances / sources</td><td>One tool per job; 1 to 64 source rows, at least one not None.</td></tr>
+            <tr><td>CSV size</td><td>1 to 20 MB; default 10 MB; 1 MB = 1,048,576 bytes.</td></tr>
+            <tr><td>Filename / column name</td><td>80 bytes / 128 bytes respectively. Use ASCII for predictable limits; column names must be unique.</td></tr>
+            <tr><td>Delimiters</td><td>Comma (default), semicolon, actual tab, vertical bar.</td></tr>
+            <tr><td>Defaults</td><td>Time source; inspection-results.csv; formula protection on; Configure-mode recording off.</td></tr>
+            <tr><td>Preview</td><td>Latest 10 session records, newest first; not a file-history viewer.</td></tr>
+            <tr><td>Tool-result size</td><td>Up to 1,024 array entries; converted text value up to 64 KiB.</td></tr>
+            <tr><td>Completion / download recovery</td><td>About 10 seconds for a pending inspection to complete; about 30 seconds without further download requests before enabled-recording recovery is attempted.</td></tr>
+            <tr><td>Unsupported workflows</td><td>Image recording, automatic rollover, automatic network export, historical CSV browser/upload, filtering only PASS or only FAIL, or publishing recorder data to communication tools.</td></tr>
+          </tbody>
+        </table></div>
+        <h2 id="terms">3. Terms used in this manual</h2>
+        <dl class="glossary">
+          <dt>CSV</dt><dd>A text file containing named columns and data records separated by a configured delimiter.</dd>
+          <dt>Source</dt><dd>The inspection information or tool output supplying one CSV column.</dd>
+          <dt>Owning job</dt><dd>The Nova job containing this CSV Recording tool. It must be active to record or operate the file controls.</dd>
+          <dt>Eligible inspection</dt><dd>An inspection processed while recording is enabled, in the owning job and an allowed mode, with valid image metadata and analyzed overall result available.</dd>
+          <dt>Recorded quantity</dt><dd>The count of saved data records, including validated existing records after resume. It excludes the header.</dd>
+          <dt>Resume</dt><dd>Continue appending to an existing CSV after its data and settings pass consistency checks.</dd>
+          <dt>Schema / companion file</dt><dd>Saved information used to verify a CSV's sources, structure and committed size. Leave it with the camera CSV.</dd>
+          <dt>Recording intent</dt><dd>The saved enabled/disabled state for a job. Record enables it; a successful Stop disables it.</dd>
+        </dl>
+        <h2 id="about">4. About this manual</h2>
+        <p><strong>System:</strong> Nova Result Recording. <strong>Company:</strong> SICK. <strong>Application version:</strong> 1.0.0. <strong>Documentation version:</strong> 1.0.0. <strong>Issue date:</strong> 1 December 2026.</p>
+        <p>This manual is for operators, service engineers and application engineers using Nova on a SICK Inspector camera. It covers the recording plugin, not camera mounting, electrical installation, general Nova commissioning or upstream inspection-tool setup.</p>
+        <div class="callout"><strong>How to read the screenshots</strong><p>The provided images include earlier UI captures and current captures. Earlier images show Recorded this session and byte units; the latest implementation uses Recorded quantity, includes existing rows after successful resume, and displays KB/MB/GB. Configure-mode recording is now an explicit option, off by default. Some fields in older images may appear enabled differently. Use the current instructions and status messages as the authority, not the values or control states in an illustrative screenshot.</p></div>
+        <p>Screenshots use an example job. Tool names, inspection values, camera address and timings are not required settings or performance guarantees. Select a screenshot to open its image in a separate tab. Your installed Nova release may have different surrounding navigation.</p>
+        <p><a href="https://apppool.cloud.sick.com/publications/991dfe04-cce9-4e02-bb4d-2690716af617" target="_blank" rel="noopener noreferrer">Application download: SICK AppPool</a></p>
+        <p><a href="https://sick-engineering-hub-apac.github.io/nova-result-recording-plugin-documentation/usage-manual/index.html">Official online user manual</a></p>
+        <nav class="page-links" aria-label="Adjacent chapters"><a href="troubleshooting.html">Previous: Troubleshooting</a><a href="index.html">Back to Overview</a></nav>
+        <footer class="footer">SICK | Nova Result Recording 1.0.0 | User manual 1.0.0</footer>
+      </article>
+    </main>
+  </div>
+</body>
+</html>

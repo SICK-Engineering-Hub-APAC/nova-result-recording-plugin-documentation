@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Record and monitor Nova inspection results, understand status messages, and manage job changes and restarts.">
+  <link rel="canonical" href="https://sick-engineering-hub-apac.github.io/nova-result-recording-plugin-documentation/usage-manual/operations.html">
+  <link rel="icon" type="image/png" href="assets/images/sick-s-logo.png">
+  <title>Recording &amp; Monitoring | Nova Result Recording | SICK</title>
+  <link rel="stylesheet" href="assets/css/manual.css">
+  <script src="assets/js/manual.js" defer></script>
+</head>
+<body data-page="operations.html">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Manual navigation"></aside>
+    <main class="main">
+      <header class="topbar"><button id="mobileMenu" class="mobile-menu" type="button" aria-controls="sidebar" aria-expanded="false">Menu</button><div class="title">Recording &amp; Monitoring</div><span class="meta">User manual 1.0.0</span></header>
+      <article class="content" id="content">
+        <header class="page-heading"><p class="eyebrow">Operate the plugin</p><h1>Recording &amp; Monitoring</h1><p class="lead">Check the recorder itself, not only Nova's inspection PASS indicator.</p></header>
+        <nav class="toc-mini" aria-label="On this page"><strong>On this page</strong><a href="#start">Start and stop</a><a href="#monitor">Read the panel</a><a href="#status">Status messages</a><a href="#modes">Modes and jobs</a><a href="#restart">Restarts</a></nav>
+        <h2 id="start">1. Start and stop recording</h2>
+        <ol class="steps">
+          <li>Select the owning job and open CSV Recording. Confirm the filename, source headings and intended operating mode.</li>
+          <li>Press <strong>Record</strong> once. Allow <strong>Checking CSV and preparing recording...</strong> to complete; large existing files take longer to check.</li>
+          <li>The button changes to <strong>Stop</strong>. In Running mode, eligible completed inspections can now be saved. If the status says <strong>Waiting for Running mode</strong>, switch Nova to Run when it is safe to do so.</li>
+          <li>Use Nova's normal acquisition controls or external triggers. Record does not start acquisition. Confirm the recorded quantity increases and the preview shows the expected values.</li>
+          <li>To end recording, stop incoming inspections where possible and allow pending results to settle. Press <strong>Stop</strong> and wait until <strong>Saving Stop state...</strong> finishes. The button returns to Record.</li>
+        </ol>
+        <p>Stop does not erase the file and does not stop camera acquisition. A later Record appends to a compatible file. Stop cancels pending, not-yet-written inspections, so stopping the recorder during acquisition can leave a gap.</p>
+        <figure class="figure"><a href="assets/screenshots/screenshot-5.png" target="_blank" rel="noopener"><img src="assets/screenshots/screenshot-5-panel.png" alt="Recording enabled with Stop shown and no records yet" loading="lazy" width="760" height="1219"></a><figcaption>Figure 7. Record changes to Stop; zero quantity means no rows have yet been saved. This earlier Configure-mode capture does not show the current default waiting behavior.</figcaption></figure>
+        <h2 id="monitor">2. Read the recording panel</h2>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Recording panel fields"><table>
+          <thead><tr><th scope="col">Item</th><th scope="col">What it means</th></tr></thead>
+          <tbody>
+            <tr><td>Filename beneath the buttons</td><td>The file currently associated with the recorder. Check it before downloading or clearing; it can remain the established file while edited settings are pending.</td></tr>
+            <tr><td>Status / notice</td><td>Current activity, waiting condition, last action or fault. A message such as Download ready is an action notice, not proof that new records are being written. Also check the button and changing quantity.</td></tr>
+            <tr><td>Recorded quantity</td><td>Successfully recorded data rows, excluding the header. After a successful resume, this includes validated rows already in the CSV; it is not just the current browser session's count.</td></tr>
+            <tr><td>File size</td><td>CSV size, including its header, displayed automatically in KB, MB or GB. Empty files show 0 KB. The configured maximum remains 20 MB; a GB unit is not a higher capacity allowance.</td></tr>
+            <tr><td>Latest 10 Records</td><td>Up to ten recent rows, newest at the top. This is a live session preview, not the complete file. Scroll horizontally for more columns and hover over a clipped value to read its tooltip.</td></tr>
+            <tr><td>No records in this session</td><td>No preview rows have been collected in the current tool session. An existing CSV can still contain records after a reload; check quantity and download it.</td></tr>
+            <tr><td>No columns configured</td><td>No valid headings are currently available. Check the source selections and unique column names.</td></tr>
+          </tbody>
+        </table></div>
+        <figure class="figure"><a href="assets/screenshots/screenshot-10.png" target="_blank" rel="noopener"><img src="assets/screenshots/screenshot-10-panel.png" alt="Current recording panel in Running mode with five records, file size in KB and four result columns" loading="lazy" width="824" height="1217"></a><figcaption>Figure 8. Current labels: Recorded quantity, File size in KB and a populated preview. Settings are unavailable while recording.</figcaption></figure>
+        <p>The panel normally refreshes about once per second while open. Storage runs in the background, so a newly completed inspection may not appear immediately. Do not equate the preview refresh rate with the camera's inspection rate.</p>
+        <h2 id="status">3. Recognize normal status messages</h2>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Normal recording states"><table>
+          <thead><tr><th scope="col">Message</th><th scope="col">Meaning / action</th></tr></thead>
+          <tbody>
+            <tr><td>Connecting</td><td>The browser is obtaining the recorder state. Wait briefly.</td></tr>
+            <tr><td>Restoring recording settings and checking CSV...</td><td>Saved job state and existing data are being checked. Wait; do not repeatedly click controls.</td></tr>
+            <tr><td>Checking CSV and preparing recording...</td><td>A Record request is being prepared. Acceptance of the request is not yet confirmation of successful recording.</td></tr>
+            <tr><td>Recording / Recording (resumed existing CSV)</td><td>Recording is enabled and eligible inspections can be saved. Verify quantity growth.</td></tr>
+            <tr><td>Waiting for Running mode</td><td>Recording remains enabled, but Configure-mode inspections are excluded. Switch to Run, or deliberately enable Record in Configure mode after stopping.</td></tr>
+            <tr><td>Waiting for a valid camera operating mode</td><td>The camera mode is not currently recognized as Run or Configure. Allow startup to finish; check Nova if it persists.</td></tr>
+            <tr><td>Saving Stop state... / Stopped</td><td>Stopping is in progress / recording is stopped. Existing data remains available.</td></tr>
+            <tr><td>Pausing for download... / Paused for download</td><td>Writing is temporarily paused for a stable download. See <a href="data.html#download">Download behavior</a>.</td></tr>
+            <tr><td>Clearing CSV... / File cleared</td><td>Clearing is in progress / the file has been emptied. Record must be started again if it was explicitly stopped.</td></tr>
+            <tr><td>Source added / Source removed</td><td>The source list was changed. Review all columns before pressing Record.</td></tr>
+          </tbody>
+        </table></div>
+        <h2 id="modes">4. Operating modes and job changes</h2>
+        <p><strong>Running mode:</strong> normal production recording. <strong>Configure mode:</strong> inspections are ignored by default without disabling the saved Record state. To capture test inspections, Stop, enable Record in Configure mode, then Record again. Switching modes discards pending inspection matches; arrange changes at a planned break.</p>
+        <figure class="figure"><a href="assets/screenshots/screenshot-8.png" target="_blank" rel="noopener"><img src="assets/screenshots/screenshot-8.png" alt="Nova Run selected with CSV Recording active in the owning job" loading="lazy" width="2558" height="1348"></a><figcaption>Figure 9. Nova Run mode and the selected job determine whether production inspections are eligible. This earlier capture has the old counter and byte-size labels.</figcaption></figure>
+        <p><strong>Changing jobs:</strong> recording is permitted only while the recorder's owning job is active. Switching away suspends it and cancels pending results. Returning to the owning job can resume an enabled recorder after checks. It does not collect the inspections performed in the other job. Use a distinct CSV filename for each job and verify the status after every switch.</p>
+        <h2 id="restart">5. Reloads, browser closure and camera restarts</h2>
+        <ul>
+          <li><strong>Closing the browser does not press Stop.</strong> Recording runs on the camera. Reopen Nova to monitor it, and confirm the quantity has advanced.</li>
+          <li><strong>Record saves intent and parameters for the job.</strong> After an app reload or camera reboot, the plugin attempts to restore those parameters and resume the existing compatible file when the owning job and operating mode allow it.</li>
+          <li><strong>Stop saves a disabled state.</strong> Use Stop before servicing if you do not want automatic recording after restart. If saving Stop fails, do not assume the disabled state will survive a reboot.</li>
+          <li><strong>CSV checks still apply.</strong> A full file, changed settings, incomplete record or storage fault can prevent automatic resume. Recovery is not a guarantee of uninterrupted capture.</li>
+          <li><strong>Preview and count differ.</strong> Reloading the tool clears its preview history, but a successful resume recounts existing data rows. New preview rows appear as new inspections are saved.</li>
+        </ul>
+        <div class="callout warn"><strong>After any interruption</strong><p>Confirm the job, mode, recording status and quantity growth. Rows missed while stopped, paused, inactive, restarting or in an excluded mode are not reconstructed later. A storage fault may halt writes while the saved enabled intent remains; press Stop if automatic resume is not wanted.</p></div>
+        <nav class="page-links" aria-label="Adjacent chapters"><a href="sources.html">Previous: Result Sources</a><a href="data.html">Next: Download &amp; Data Care</a></nav>
+        <footer class="footer">SICK | Nova Result Recording 1.0.0 | User manual 1.0.0</footer>
+      </article>
+    </main>
+  </div>
+</body>
+</html>

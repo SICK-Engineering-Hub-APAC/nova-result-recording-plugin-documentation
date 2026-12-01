@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Resolve Nova Result Recording configuration, recording, download and storage problems without unnecessarily deleting data.">
+  <link rel="canonical" href="https://sick-engineering-hub-apac.github.io/nova-result-recording-plugin-documentation/usage-manual/troubleshooting.html">
+  <link rel="icon" type="image/png" href="assets/images/sick-s-logo.png">
+  <title>Troubleshooting | Nova Result Recording | SICK</title>
+  <link rel="stylesheet" href="assets/css/manual.css">
+  <script src="assets/js/manual.js" defer></script>
+</head>
+<body data-page="troubleshooting.html">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Manual navigation"></aside>
+    <main class="main">
+      <header class="topbar"><button id="mobileMenu" class="mobile-menu" type="button" aria-controls="sidebar" aria-expanded="false">Menu</button><div class="title">Troubleshooting</div><span class="meta">User manual 1.0.0</span></header>
+      <article class="content" id="content">
+        <header class="page-heading"><p class="eyebrow">Support</p><h1>Troubleshooting</h1><p class="lead">Read the recorder message, protect the existing data, then correct the cause.</p></header>
+        <nav class="toc-mini" aria-label="On this page"><strong>On this page</strong><a href="#first">First checks</a><a href="#symptoms">Common symptoms</a><a href="#errors">Message reference</a><a href="#support">Contact service</a></nav>
+        <h2 id="first">1. First checks</h2>
+        <ol class="steps">
+          <li>Record the exact message and take a screenshot of the recorder, selected job and Nova operating mode.</li>
+          <li>Confirm that the owning job is active, acquisition is producing analyzed inspections, and Run is selected unless Configure-mode recording was intentionally enabled.</li>
+          <li>Check the Record/Stop button, quantity and file size together. Nova's green PASS indicator concerns inspection quality, not CSV storage health.</li>
+          <li>Wait for any storage operation to finish. Use one browser/operator for recorder commands while diagnosing.</li>
+          <li>Download and verify existing data before Clear, uninstall, reset or other destructive recovery. If download is unavailable and the data matters, stop and involve service.</li>
+        </ol>
+        <h2 id="symptoms">2. Common symptoms</h2>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Troubleshooting symptoms"><table>
+          <thead><tr><th scope="col">Symptom</th><th scope="col">Likely explanation</th><th scope="col">What to do</th></tr></thead>
+          <tbody>
+            <tr><td>CSV Recording is missing</td><td>Plugin unavailable, wrong category, or an instance already exists.</td><td>Check Results &gt; Add tool and the current job tree. Verify the installed package and camera/Nova compatibility. Refresh Nova after a completed installation.</td></tr>
+            <tr><td>Stop is shown, but quantity stays at zero</td><td>Recording is enabled but no eligible completed inspection has been saved.</td><td>Check for Waiting for Running mode, active job, acquisition/trigger operation and analyzed results. Read any fault message. A new CSV remains empty until the first saved row.</td></tr>
+            <tr><td>Record, Download or Clear is disabled</td><td>The tool is busy, disconnected, or not in its active owning job; Download also needs a non-empty file and Clear requires recording to be stopped.</td><td>Wait for storage, select the owning job, restore the connection, and Stop before Clear. Check the file size before Download.</td></tr>
+            <tr><td>Add source / Remove is disabled</td><td>Recording is active, existing records/structure lock the list, a limit has been reached, or the tool is busy.</td><td>Stop, download and verify, then clear before changing the list. Keep at least one row and no more than 64.</td></tr>
+            <tr><td>Preview is empty after restart but file size is not zero</td><td>Preview rows are session-only. Restore may still be checking the existing file.</td><td>Wait for restore to finish. Check Recorded quantity and download the file. Do not clear just to repopulate the preview.</td></tr>
+            <tr><td>CSV has fewer rows than camera inspections</td><td>Paused/stopped recording, excluded Configure mode, a job/mode change, a fault, or pending rows canceled during an action.</td><td>Compare timestamps, status and operating history. There is no backfill. Reduce interruptions and plan downloads at production breaks.</td></tr>
+            <tr><td>All values appear in one spreadsheet column</td><td>Wrong import delimiter.</td><td>Reimport the original CSV and explicitly select the configured comma, semicolon, tab or vertical bar.</td></tr>
+            <tr><td>Barcode/OCR values lose zeros or change digits</td><td>The spreadsheet converted identifiers to numbers.</td><td>Reimport the original CSV with those columns set to Text. Do not use the already-rounded spreadsheet as the recovery source.</td></tr>
+            <tr><td>Downloaded text has a leading apostrophe</td><td>Spreadsheet protection escaped formula-like text.</td><td>This is expected for protected strings. Keep protection on unless an approved downstream workflow requires otherwise.</td></tr>
+            <tr><td>Empty or unexpected tool-result cells</td><td>Missing result, wrong source, or changed upstream tool.</td><td>Check that tool's own result, the selected result pair and the test piece. Archive and clear before correcting an established CSV's source mapping.</td></tr>
+          </tbody>
+        </table></div>
+        <h2 id="errors">3. Messages and recovery</h2>
+        <p>Some messages include an additional technical prefix or detail. Use the recognizable wording below and retain the full message for service.</p>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Error message recovery reference"><table>
+          <thead><tr><th scope="col">Message or key wording</th><th scope="col">Meaning and safe next step</th></tr></thead>
+          <tbody>
+            <tr><td>Use a CSV filename with letters, digits, dots, underscores or hyphens</td><td>Correct the filename: start with a letter/digit, end with lowercase .csv, maximum 80 ASCII characters, no spaces, paths or consecutive dots. See <a href="configuration.html#settings">CSV Settings</a>.</td></tr>
+            <tr><td>Delimiter must be comma, semicolon, tab or vertical bar</td><td>Enter exactly one supported delimiter. Use an actual tab, not the word tab or backslash-t.</td></tr>
+            <tr><td>Select at least one result source / Select a valid result source</td><td>Choose at least one metadata source or available tool result instead of None. Check references after upstream tools change.</td></tr>
+            <tr><td>Enter a column name / Duplicate CSV column name</td><td>Use a unique non-blank header for each included column, within the 128-byte limit and without control characters.</td></tr>
+            <tr><td>Settings changed / CSV structure changed / Saved CSV settings do not match / CSV header does not match</td><td>The file and selected settings differ. Restore the original sources, names, order, delimiter, protection and size limit, or download, verify and clear before using new settings. Do not repeatedly press Record with a mismatch.</td></tr>
+            <tr><td>File size limit reached</td><td>No further row can fit within the selected limit. Download and verify the file, Stop if needed, Clear, then Record. Increasing the limit alone changes the saved settings and is not a reliable resume method.</td></tr>
+            <tr><td>Recording storage queue is full. Reduce the inspection rate.</td><td>Storage cannot keep up. Recording stops. Preserve the file, reduce acquisition/trigger rate or result volume, then retry with a controlled test. There is no guaranteed recording rate for every camera/job.</td></tr>
+            <tr><td>Inspection completion queue is full / Inspection completion timed out</td><td>Completed image metadata and overall results could not be matched promptly. The completion timeout is about 10 seconds. Check job execution and acquisition, reduce the rate and ask service to review recurring failures.</td></tr>
+            <tr><td>Image metadata does not match / Repeated or out-of-order acquisition metadata / Conflicting image metadata</td><td>The recorder cannot confidently associate results with the correct image. It stops rather than knowingly mix inspections. Preserve the CSV, check acquisition changes and job flow, and escalate if a controlled live-inspection test repeats the fault.</td></tr>
+            <tr><td>Unsupported result type / Nested result structures / Structured results / Non-finite result value</td><td>Select a supported scalar, array or Point result. Correct upstream invalid values. Archive and clear before changing a file's source structure.</td></tr>
+            <tr><td>Result array exceeds 1024 entries / Result value exceeds 64 KiB</td><td>The selected output is too large. Choose a smaller result or reduce its size in the originating tool, preserving existing CSV data first.</td></tr>
+            <tr><td>CSV write failed / A previous write failed / Cannot open the CSV file / Storage worker error</td><td>Device storage access failed. Press Stop when possible, download and verify the file, and check camera diagnostics and free storage. Clear only after preserving the data. If access remains unavailable, involve service before resetting.</td></tr>
+            <tr><td>CSV write was interrupted or the file changed / CSV changed outside this recording session / CSV was deleted or truncated</td><td>The file differs from its saved committed state. Do not edit the camera file to force a resume. Download what is available, retain it as potentially incomplete and involve service if needed. Start clean only after preserving required data.</td></tr>
+            <tr><td>Existing CSV contains invalid quoting / wrong number of columns / incomplete record</td><td>The file cannot be safely resumed. Keep the original export for investigation. Use another filename where permitted, or clear after verification; do not assume every row in the damaged file is valid.</td></tr>
+            <tr><td>Saved CSV resume metadata is invalid / Cannot restore recording</td><td>Saved settings, companion data or storage access could not be validated. Read the appended reason, preserve the files and check settings. Repeated reloads do not repair damaged data.</td></tr>
+            <tr><td>Select the recording tool's owning job to record. Recording is suspended.</td><td>Activate the job that owns this tool. Check its filename and status after restoration. Inspections from other jobs are not backfilled.</td></tr>
+            <tr><td>Recorder changed. Refresh and retry. / Recorder changed during download</td><td>The state changed since the browser read it, possibly due to another browser or a job/action change. Let the panel refresh, use one operator and retry. Stop before retrying a download.</td></tr>
+            <tr><td>Storage operation in progress. Please wait.</td><td>A command or restore operation is still running. Wait before sending another command, especially for a large existing file.</td></tr>
+            <tr><td>Connection lost / Cannot read result sources / Cannot read storage status / Recorder command failed</td><td>The browser could not complete its request. Check network and Nova availability, then reopen the tool. A disconnected browser does not prove recording stopped; verify the camera state after reconnection.</td></tr>
+            <tr><td>Download failed. File has not been cleared. / File is unavailable for download. / CSV changed during download</td><td>Keep the camera data. Select the owning job, Stop, wait for storage and retry the download. Check browser download permissions/location. Do not Clear as a download-repair step.</td></tr>
+            <tr><td>Stopped, but Stop could not be saved</td><td>Current writing stopped, but persistent state could not be updated. Check storage and retry Stop when available. Assume a reload/reboot might restore the earlier enabled state until a successful Stop is confirmed.</td></tr>
+          </tbody>
+        </table></div>
+        <h2 id="support">4. Information to give service</h2>
+        <ul>
+          <li>Camera model, firmware, Nova version and Nova Result Recording version (this manual covers 1.0.0).</li>
+          <li>Job ID/name, selected operating mode, acquisition/trigger method and approximate inspection rate.</li>
+          <li>Exact recorder message, the time it occurred, recorded quantity, file size and screenshot of the panel.</li>
+          <li>CSV Settings, selected sources/column names and whether Record in Configure mode was enabled.</li>
+          <li>Whether the issue followed a job switch, mode change, download, reboot, upgrade or storage change.</li>
+          <li>A preserved CSV and available camera diagnostics, shared through your approved support channel. Inspection data may be sensitive; do not post production files publicly.</li>
+        </ul>
+        <p>Contact your responsible SICK service representative. Do not uninstall the plugin or reset the camera as the first troubleshooting step when recorded data is still needed.</p>
+        <nav class="page-links" aria-label="Adjacent chapters"><a href="data.html">Previous: Download &amp; Data Care</a><a href="reference.html">Next: Reference &amp; Checklist</a></nav>
+        <footer class="footer">SICK | Nova Result Recording 1.0.0 | User manual 1.0.0</footer>
+      </article>
+    </main>
+  </div>
+</body>
+</html>
